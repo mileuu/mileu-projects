@@ -16,6 +16,11 @@
  ],
  "log": [
   {
+   "by": "red",
+   "at": "2026-12-03T10:39:31.999Z",
+   "what": "done: \"share email address (pls put it on the _important page, top right)\""
+  },
+  {
    "by": "purple",
    "at": "2026-11-17T21:09:56.572Z",
    "what": "document deleted: \"poster test\""
@@ -127,10 +132,10 @@
      "id": "mwigxcohzyzqf",
      "text": "share email address (pls put it on the _important page, top right)",
      "who": "red",
-     "done": false,
+     "done": true,
      "by": "purple",
      "at": "2026-11-15T23:31:05.969Z",
-     "doneAt": null
+     "doneAt": "2026-12-03T10:39:32.512Z"
     },
     {
      "id": "mwigxz5s7hihp",
