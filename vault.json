@@ -10,6 +10,11 @@
    "salt": "w339Kk6FVDkN5N++3qDPxA==",
    "iv": "bghvag8Wgr42Fj3i",
    "ct": "YtWUkStRtuekHzXhZyT0Fi8tbjFyJpPQmAvjtCXI0+CatG5yK7i+8clvx1q+O5fDVvjSxzFmvRIJM8m1"
+  },
+  "red": {
+   "salt": "+N+G8WGHgwHNj33oj+3i2w==",
+   "iv": "DOS9OCS+ycF2MsY0",
+   "ct": "HybD3uDuGFnnIcGHkYYUDYjKxFGVvkOlVSgelbnBncDMfl6/mCyVECmCsR+oX/90JljTGxPfMtiJC399"
   }
  },
  "iv": "vMrOCyzbcCWoUrFh",
