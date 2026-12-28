@@ -17,6 +17,11 @@
  "log": [
   {
    "by": "red",
+   "at": "2026-12-28T20:01:24.867Z",
+   "what": "document \"residency guidelines + equip available\" uploaded"
+  },
+  {
+   "by": "red",
    "at": "2026-12-03T10:39:31.999Z",
    "what": "done: \"share email address (pls put it on the _important page, top right)\""
   },
@@ -158,5 +163,16 @@
    "by": "purple"
   }
  ],
- "docs": []
+ "docs": [
+  {
+   "id": "my7pd7h8thfsg",
+   "title": "residency guidelines + equip available",
+   "path": "files/2026-12-28-my7pd7h8thfsg.pdf",
+   "name": "Escola Normal - Residency Guidelines.pdf",
+   "type": "application/pdf",
+   "size": 5602781,
+   "by": "red",
+   "at": "2026-12-28T20:01:19.388Z"
+  }
+ ]
 }
