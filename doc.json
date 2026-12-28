@@ -17,6 +17,11 @@
  "log": [
   {
    "by": "red",
+   "at": "2026-12-28T20:04:44.068Z",
+   "what": "task edited: \"make residency plan PDF\""
+  },
+  {
+   "by": "red",
    "at": "2026-12-28T20:04:28.943Z",
    "what": "task added: \"(+ mileu) plan 2nd week of residency and send to Bárbara\""
   },
@@ -175,7 +180,7 @@
     },
     {
      "id": "my7pgoehtsmfd",
-     "text": "make plan PDF",
+     "text": "make residency plan PDF",
      "who": "red",
      "done": false,
      "by": "red",
