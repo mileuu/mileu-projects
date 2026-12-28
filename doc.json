@@ -17,6 +17,11 @@
  "log": [
   {
    "by": "red",
+   "at": "2026-12-28T20:04:28.943Z",
+   "what": "task added: \"(+ mileu) plan 2nd week of residency and send to Bárbara\""
+  },
+  {
+   "by": "red",
    "at": "2026-12-28T20:04:01.290Z",
    "what": "task added: \"make plan PDF\""
   },
@@ -175,6 +180,14 @@
      "done": false,
      "by": "red",
      "at": "2026-12-28T20:04:01.289Z"
+    },
+    {
+     "id": "my7ph9qncr68q",
+     "text": "(+ mileu) plan 2nd week of residency and send to Bárbara",
+     "who": "green",
+     "done": false,
+     "by": "red",
+     "at": "2026-12-28T20:04:28.943Z"
     }
    ],
    "by": "purple"
