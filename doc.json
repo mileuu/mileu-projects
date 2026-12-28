@@ -17,6 +17,11 @@
  "log": [
   {
    "by": "red",
+   "at": "2026-12-28T20:04:01.290Z",
+   "what": "task added: \"make plan PDF\""
+  },
+  {
+   "by": "red",
    "at": "2026-12-28T20:03:43.328Z",
    "what": "task added: \"write residency about contract / changes of plan / bedrooms\""
   },
@@ -162,6 +167,14 @@
      "done": false,
      "by": "red",
      "at": "2026-12-28T20:03:43.328Z"
+    },
+    {
+     "id": "my7pgoehtsmfd",
+     "text": "make plan PDF",
+     "who": "red",
+     "done": false,
+     "by": "red",
+     "at": "2026-12-28T20:04:01.289Z"
     }
    ],
    "by": "purple"
