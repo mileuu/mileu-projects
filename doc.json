@@ -17,6 +17,11 @@
  "log": [
   {
    "by": "red",
+   "at": "2026-12-28T20:03:43.328Z",
+   "what": "task added: \"write residency about contract / changes of plan / bedrooms\""
+  },
+  {
+   "by": "red",
    "at": "2026-12-28T20:01:24.867Z",
    "what": "document \"residency guidelines + equip available\" uploaded"
   },
@@ -149,6 +154,14 @@
      "done": false,
      "by": "purple",
      "at": "2026-11-15T23:31:35.104Z"
+    },
+    {
+     "id": "my7pgajksxawz",
+     "text": "write residency about contract / changes of plan / bedrooms",
+     "who": "red",
+     "done": false,
+     "by": "red",
+     "at": "2026-12-28T20:03:43.328Z"
     }
    ],
    "by": "purple"
