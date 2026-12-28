@@ -17,6 +17,11 @@
  "log": [
   {
    "by": "red",
+   "at": "2026-12-28T20:04:49.768Z",
+   "what": "task deleted: \"Plan the residency (daily achievements and other goals)\""
+  },
+  {
+   "by": "red",
    "at": "2026-12-28T20:04:44.068Z",
    "what": "task edited: \"make residency plan PDF\""
   },
@@ -161,14 +166,6 @@
      "by": "purple",
      "at": "2026-11-15T23:31:05.969Z",
      "doneAt": "2026-12-03T10:39:32.512Z"
-    },
-    {
-     "id": "mwigxz5s7hihp",
-     "text": "Plan the residency (daily achievements and other goals)",
-     "who": "all",
-     "done": false,
-     "by": "purple",
-     "at": "2026-11-15T23:31:35.104Z"
     },
     {
      "id": "my7pgajksxawz",
