@@ -17,6 +17,11 @@
  "log": [
   {
    "by": "purple",
+   "at": "2026-12-29T16:57:37.131Z",
+   "what": "task edited: \"Apply Musikfonds (August 2027)\""
+  },
+  {
+   "by": "purple",
    "at": "2026-12-29T16:57:27.967Z",
    "what": "task added: \"Apply Musikfonds\""
   },
@@ -92,7 +97,7 @@
     },
     {
      "id": "my8y8m8vq3qie",
-     "text": "Apply Musikfonds",
+     "text": "Apply Musikfonds (August 2027)",
      "who": "all",
      "done": false,
      "by": "purple",
