@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>one-eyed starfish</title>
+<title>mileu projects</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,7 @@ input,select,textarea{font:inherit; color:inherit}
 
 /* ---------- header tile ---------- */
 .hero{position:relative; height:230px; border-radius:14px; overflow:hidden; background:#050505; isolation:isolate}
-.hero svg.tex{position:absolute; inset:0; width:100%; height:100%; display:block}
+.hero .tex{object-fit:cover; position:absolute; inset:0; width:100%; height:100%; display:block}
 .hero .shade{position:absolute; inset:0; background:
   linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.55) 38%, rgba(0,0,0,0) 70%),
   linear-gradient(0deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 45%)}
@@ -43,6 +43,17 @@ input,select,textarea{font:inherit; color:inherit}
 .tag{font-family:var(--mono); font-size:12px; color:var(--c); white-space:nowrap; display:inline-flex; align-items:center; gap:6px}
 .tag::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--c); flex:none}
 .purple{--c:var(--c-purple)} .red{--c:var(--c-red)} .green{--c:var(--c-green)} .all{--c:var(--c-all)}
+
+/* ---------- project chooser ---------- */
+.home{min-height:100vh; display:flex; flex-direction:column}
+.home .picks{flex:1; display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:22px; max-height:640px}
+.home .hero{height:auto; min-height:340px; display:block; color:inherit; text-decoration:none; border:1px solid var(--line); transition:border-color .2s}
+.home .hero:hover,.home .hero:focus-visible{border-color:#8a8a8a; outline:none}
+.home .hero .tex{opacity:.75; transition:opacity .25s}
+.home .hero:hover .tex,.home .hero:focus-visible .tex{opacity:1}
+.home .hero .shade{background:linear-gradient(0deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.5) 38%, rgba(0,0,0,0) 72%)}
+.home .hero .txt{justify-content:flex-end}
+.home .hero h2{margin:0; font-weight:500; font-size:clamp(32px,4.2vw,54px); line-height:1; letter-spacing:-.02em; text-wrap:balance}
 
 /* ---------- top bar ---------- */
 .bar{display:flex; align-items:center; gap:14px; margin:14px 2px 0; flex-wrap:wrap; font-family:var(--mono); font-size:12px; color:var(--dim)}
@@ -137,6 +148,7 @@ section{margin-bottom:54px}
 .hero .top{display:flex; justify-content:space-between; gap:12px; align-items:baseline}
 .hero .pagelink{font-family:var(--mono); font-size:12px; color:#e9e7e2; text-decoration:none; border-bottom:1px solid rgba(233,231,226,.4); position:relative; z-index:2; white-space:nowrap}
 .hero .pagelink:hover{border-color:#e9e7e2}
+.hero.glitch .pagelink{background:#000; box-shadow:0 0 0 5px #000}
 .hero.small{height:130px}
 .hero.small h1{font-size:clamp(28px,4vw,40px)}
 #vaultpage{margin-top:34px; max-width:860px}
@@ -192,6 +204,8 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 @media (max-width:600px){
   .wrap{padding:14px 16px 80px}
   .hero{height:190px}
+  .home .picks{grid-template-columns:1fr; gap:14px; max-height:none}
+  .home .hero{min-height:240px}
   .hero .txt{padding:16px 18px}
   .grid{margin-top:26px}
   .ev{grid-template-columns:80px 1fr auto; gap:10px}
@@ -204,34 +218,23 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="hero" aria-label="one-eyed starfish">
-    <svg class="tex" viewBox="0 0 900 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <filter id="liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.0028 0.006" numOctaves="4" seed="41" result="n"/>
-        <feTurbulence type="turbulence" baseFrequency="0.012" numOctaves="2" seed="5" result="w"/>
-        <feDisplacementMap in="n" in2="w" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/>
-        <feColorMatrix in="d" type="matrix" values="3.4 0 0 0 -1.3  3.4 0 0 0 -1.3  3.4 0 0 0 -1.3  0 0 0 0 1"/>
-        <feComponentTransfer>
-          <feFuncR type="table" tableValues="0 0.01 0.07 0.42 0.92 1 1"/>
-          <feFuncG type="table" tableValues="0 0.02 0.07 0.04 0.15 0.40 0.66"/>
-          <feFuncB type="table" tableValues="0 0.10 0.58 0.42 0.08 0.03 0.16"/>
-        </feComponentTransfer>
-      </filter>
-      <rect width="900" height="260" filter="url(#liquid)"/>
-    </svg>
+<div class="wrap home" id="home" hidden></div>
+<div class="wrap" id="board" hidden>
+  <header class="hero" id="hero">
+    <span id="tex"></span>
     <div class="shade"></div><div class="grain"></div>
     <div class="txt">
       <div class="top"><div class="meta" id="lastline">loading…</div><a class="pagelink" id="pagelink" href="#important">_important</a></div>
       <div>
-        <h1>one-eyed starfish</h1>
-        <div class="legend"><span class="tag red">bárbara</span><span class="tag purple">mileu</span><span class="tag green">jonathan</span></div>
+        <h1 id="ptitle"></h1>
+        <div class="legend" id="legend"></div>
       </div>
     </div>
   </header>
 
   <div class="bar">
     <span class="status busy" id="status"><i></i><span>loading…</span></span>
+    <a class="link" id="homelink" href="./">all projects</a>
     <span class="spacer"></span>
     <span id="who"></span>
   </div>
@@ -250,7 +253,17 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 
 <script>
 /* ================= config ================= */
-const CFG = { owner:'mileuu', repo:'one-eyed-starfish', branch:'data', doc:'doc.json', keys:'keys.json' };
+/* One page, several projects: ?starfish and ?noise. Without either you get the chooser.
+   Each project keeps its files in its own folder (dir) on the data branch; the passkeys (keys.json) are shared. */
+const PROJECTS = {
+  starfish: { title:'one-eyed starfish',              dir:'',       who:['red','purple','green'], tex:'liquid' },
+  noise:    { title:'i swallow noise to stay quiet',  dir:'noise/', who:['red','purple'],         tex:'glitch' },
+};
+const PID = Object.keys(PROJECTS).find(k => new URLSearchParams(location.search).has(k)) || null;
+const P = PROJECTS[PID] || PROJECTS.starfish;
+const WHO = P.who;                                   // members of this project
+const CFG = { owner:'mileuu', repo:'mileu-projects', branch:'data', doc:P.dir+'doc.json', keys:'keys.json' };
+const msgPrefix = PID === 'noise' ? '[noise] ' : '';
 const MEMBERS = { red:{ name:'Bárbara' }, purple:{ name:'Mileu' }, green:{ name:'Jonathan' } };
 const LOCAL = new URLSearchParams(location.search).has('local') || location.protocol === 'file:';
 const LS = {
@@ -262,7 +275,7 @@ const LS = {
 /* ================= state ================= */
 const S = {
   doc:null, sha:null,
-  session: LS.get('session', null),   // { member, token }
+  session: (s => s && WHO.includes(s.member) ? s : null)(LS.get('session', null)),   // { member, token }
   editing:null,                       // info editor: { baseBlocks, baseSha }
   showPast:false,
   refocus:null,
@@ -302,7 +315,7 @@ async function readFile(path, token){
 }
 async function putRaw(path, b64, message, token){
   if (LOCAL){ LS.set('raw.'+path, b64); return }
-  const r = await fetch(apiUrl(path), { method:'PUT', headers:{ Accept:'application/vnd.github+json', Authorization:'Bearer '+token, 'Content-Type':'application/json' }, body:JSON.stringify({ message, content:b64, branch:CFG.branch }) });
+  const r = await fetch(apiUrl(path), { method:'PUT', headers:{ Accept:'application/vnd.github+json', Authorization:'Bearer '+token, 'Content-Type':'application/json' }, body:JSON.stringify({ message: msgPrefix + message, content:b64, branch:CFG.branch }) });
   if (!r.ok) throw new Error([413,422].includes(r.status) ? 'GitHub refused the file (too big for GitHub)' : 'upload failed ('+r.status+')');
 }
 async function deleteRaw(path, message, token){
@@ -311,7 +324,7 @@ async function deleteRaw(path, message, token){
   const g = await fetch(`${apiUrl(path)}?ref=${CFG.branch}`, { headers:h, cache:'no-store' });
   if (!g.ok) return;
   const { sha } = await g.json();
-  await fetch(apiUrl(path), { method:'DELETE', headers:{ ...h, 'Content-Type':'application/json' }, body:JSON.stringify({ message, sha, branch:CFG.branch }) });
+  await fetch(apiUrl(path), { method:'DELETE', headers:{ ...h, 'Content-Type':'application/json' }, body:JSON.stringify({ message: msgPrefix + message, sha, branch:CFG.branch }) });
 }
 async function writeFile(path, data, sha, message, token){
   if (LOCAL){
@@ -319,26 +332,26 @@ async function writeFile(path, data, sha, message, token){
     if ((cur?.sha || null) !== (sha || null)) throw Object.assign(new Error('conflict'), { conflict:true });
     const next = uid(); LS.set('file.'+path, { data, sha:next }); return next;
   }
-  const body = { message, content:b64enc(JSON.stringify(data, null, 1)), branch:CFG.branch };
+  const body = { message: msgPrefix + message, content:b64enc(JSON.stringify(data, null, 1)), branch:CFG.branch };
   if (sha) body.sha = sha;
   const r = await fetch(apiUrl(path), { method:'PUT', headers:{ Accept:'application/vnd.github+json', Authorization:'Bearer '+token, 'Content-Type':'application/json' }, body:JSON.stringify(body) });
   if (r.status === 409 || r.status === 422) throw Object.assign(new Error('conflict'), { conflict:true });
   if (r.status === 401) throw Object.assign(new Error('GitHub key is wrong or expired'), { badToken:true });
   if (r.status === 403) throw Object.assign(new Error('GitHub key can only read — set "Contents" to "Read and write"'), { badToken:true });
-  if (r.status === 404) throw Object.assign(new Error('GitHub key has no access to the one-eyed-starfish repo'), { badToken:true });
+  if (r.status === 404) throw Object.assign(new Error('GitHub key has no access to the mileu-projects repo'), { badToken:true });
   if (!r.ok) throw new Error('save failed ('+r.status+')');
   return (await r.json()).content.sha;
 }
 
 /* Every change = "apply this function to the latest version and save", retried on conflicts,
    so two people changing things at the same time never overwrite each other. */
-let queue = Promise.resolve();
+let queue = Promise.resolve(), pending = 0;
 function commit(fn, what){
   if (!S.session) return askPass(() => commit(fn, what));
   const me = S.session.member, at = new Date().toISOString();
   const wrapped = d => { fn(d); d.log = [{ by:me, at, what }, ...d.log].slice(0, 300) };
   try{ wrapped(S.doc) }catch{}                         // optimistic
-  renderAll(); setStatus('busy','saving…');
+  renderAll(); setStatus('busy','saving…'); pending++;
   queue = queue.then(async () => {
     for (let attempt = 0; attempt < 6; attempt++){
       try{
@@ -356,7 +369,7 @@ function commit(fn, what){
       }
     }
     setStatus('err','could not save'); toast('could not save — try again'); await refresh(true); return false;
-  });
+  }).finally(() => pending--);
   return queue;
 }
 
@@ -490,7 +503,7 @@ function uploadDialog(){
       try{
         const me = S.session.member, at = new Date().toISOString(), id = uid();
         const ext = (file.name.match(/\.([a-z0-9]{1,5})$/i)?.[1] || (file.type.split('/')[1] || 'bin')).toLowerCase();
-        const path = `files/${at.slice(0,10)}-${id}.${ext}`;
+        const path = `${P.dir}files/${at.slice(0,10)}-${id}.${ext}`;
         await putRaw(path, await readB64(file), `${MEMBERS[me].name}: upload "${title}"`, S.session.token);
         const meta = { id, title, path, name:file.name, type:file.type, size:file.size, by:me, at };
         dlg.close();
@@ -527,7 +540,7 @@ function renderTodos(doc){
           ${tag(i.who||'all')}<span class="tt">${linkify(i.text)}</span>
           <span class="acts"><button data-act="item-edit">edit</button></span></div>`).join('')}
         <form class="addrow" data-list="${l.id}">
-          <select name="who" aria-label="who does it">${['all','red','purple','green'].map(k => `<option value="${k}" ${k===(me||'all')?'selected':''}>${k==='all'?'all':MEMBERS[k].name.toLowerCase()}</option>`).join('')}</select>
+          <select name="who" aria-label="who does it">${['all', ...WHO].map(k => `<option value="${k}" ${k===(me||'all')?'selected':''}>${k==='all'?'all':MEMBERS[k].name.toLowerCase()}</option>`).join('')}</select>
           <input name="text" placeholder="add a task…" autocomplete="off" data-addinput="${l.id}">
           <button>add</button></form>
       </div>`;
@@ -708,7 +721,7 @@ function lock(keepEditing){ S.session = null; S.vault = null; LS.del('session');
    vault.json = { boxes:{ token:…, purple:…, red:…, green:… }, iv, ct }
    A random page key encrypts the content. That key is stored wrapped with each member's passkey
    (added the first time they open it) and with the GitHub key, so it survives either changing. */
-const VAULT = 'vault.json';
+const VAULT = P.dir + 'vault.json';
 async function aesKey(raw){ return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt','decrypt']) }
 async function encJSON(key, obj){ const iv = crypto.getRandomValues(new Uint8Array(12)); return { iv:toB64(iv), ct:toB64(new Uint8Array(await crypto.subtle.encrypt({ name:'AES-GCM', iv }, key, te.encode(JSON.stringify(obj))))) } }
 async function decJSON(key, box){ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name:'AES-GCM', iv:fromB64(box.iv) }, key, fromB64(box.ct)))) }
@@ -755,7 +768,7 @@ async function refreshVault(force){
 }
 function commitVault(fn, what){
   const me = S.session.member, at = new Date().toISOString();
-  setStatus('busy','saving…');
+  setStatus('busy','saving…'); pending++;
   queue = queue.then(async () => {
     for (let attempt = 0; attempt < 6; attempt++){
       try{
@@ -772,7 +785,7 @@ function commitVault(fn, what){
       }
     }
     setStatus('err','could not save'); return false;
-  });
+  }).finally(() => pending--);
   return queue;
 }
 let idleT;
@@ -803,6 +816,7 @@ function askPass(then){
       try{ keys = (await readFile(CFG.keys)).data }catch(err){ $('perr').textContent = err.message; return }
       if (!keys){ dlg.close(); return setup() }
       for (const [member, box] of Object.entries(keys.members || {})){
+        if (!WHO.includes(member)) continue;             // not part of this project
         const token = await unseal(box, f.p.value);
         if (token){
           S.session = { member, token }; LS.set('session', S.session);
@@ -858,7 +872,7 @@ function formDialog({ title, fields, submit='save', onSubmit, onDelete }){
     f.onsubmit = e => { e.preventDefault(); const v = Object.fromEntries(new FormData(f)); for (const k in v) v[k] = v[k].trim(); dlg.close(); onSubmit(v) };
   });
 }
-const whoOptions = [['all','all'], ['red','bárbara'], ['purple','mileu'], ['green','jonathan']];
+const whoOptions = [['all','all'], ['red','bárbara'], ['purple','mileu'], ['green','jonathan']].filter(([k]) => k === 'all' || WHO.includes(k));
 
 /* ================= events / to-do actions ================= */
 function eventDialog(ev){
@@ -924,20 +938,72 @@ document.addEventListener('submit', ev => {
   S.session ? add() : askPass(add);
 });
 
+/* ================= header pictures ================= */
+const TEX = {
+  liquid: `<svg class="tex" viewBox="0 0 900 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <filter id="liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.0028 0.006" numOctaves="4" seed="41" result="n"/>
+    <feTurbulence type="turbulence" baseFrequency="0.012" numOctaves="2" seed="5" result="w"/>
+    <feDisplacementMap in="n" in2="w" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feColorMatrix in="d" type="matrix" values="3.4 0 0 0 -1.3  3.4 0 0 0 -1.3  3.4 0 0 0 -1.3  0 0 0 0 1"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0 0.01 0.07 0.42 0.92 1 1"/>
+      <feFuncG type="table" tableValues="0 0.02 0.07 0.04 0.15 0.40 0.66"/>
+      <feFuncB type="table" tableValues="0 0.10 0.58 0.42 0.08 0.03 0.16"/>
+    </feComponentTransfer>
+  </filter>
+  <rect width="900" height="260" filter="url(#liquid)"/>
+</svg>`,
+  glitch: '<canvas class="tex" data-glitch width="1500" height="640" aria-hidden="true"></canvas>',
+};
+/* scan-line glitches on black, after the cover of the dossier (seeded, so it always looks the same) */
+function drawGlitch(c){
+  const x = c.getContext('2d'), W = c.width, H = c.height;
+  let seed = 20260; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const COL = ['#1a16e0','#1a16e0','#2f2bff','#6a22d8','#a42bd0','#c22a9a','#8fa2ff'], RED = ['#7a1208','#a81c0c','#d4310f'];
+  x.fillStyle = '#000'; x.fillRect(0,0,W,H);
+  for (let i = 0; i < 1500; i++){ x.globalAlpha = .15 + r()*.6; x.fillStyle = r() < .8 ? '#cfcfd8' : '#7d86ff'; x.fillRect(r()*W, r()*H, 1.6, 1.6) }
+  for (let b = 0; b < 34; b++){                       // bands of broken scan lines
+    const y = r()*H, cx = W*(.25 + r()*.8), spread = 90 + r()*330, pal = r() < .26 ? RED : COL, n = 60 + r()*170;
+    for (let i = 0; i < n; i++){
+      const px = cx + (r()+r()+r()-1.5)*spread, py = y + Math.round((r()+r()-1)*5)*5;
+      x.globalAlpha = .35 + r()*.65; x.fillStyle = pal[r()*pal.length|0];
+      x.fillRect(Math.round(px/4)*4, py, 4 + (r()*r()*46|0), 2 + (r()*3|0));
+    }
+  }
+  x.globalAlpha = 1;
+}
+const legend = who => who.map(tag).join('');
+
 /* ================= go ================= */
-renderAll();
-refresh(true);
-setInterval(() => { refresh(); refreshVault() }, 20000);
+if (PID){
+  document.title = P.title;
+  $('ptitle').textContent = P.title; $('hero').setAttribute('aria-label', P.title); $('hero').classList.add(P.tex);
+  $('legend').innerHTML = legend(WHO); $('tex').innerHTML = TEX[P.tex];
+  if (LOCAL) $('homelink').href = '?local';
+  $('board').hidden = false;
+  renderAll();
+  refresh(true);
+  setInterval(() => { refresh(); refreshVault() }, 20000);
+} else {
+  $('home').innerHTML = `<div class="shead"><h2>_projects</h2></div>
+    <div class="picks">${Object.entries(PROJECTS).map(([id,p]) => `<a class="hero" href="?${LOCAL ? 'local&' : ''}${id}">
+      ${TEX[p.tex]}<div class="shade"></div><div class="grain"></div>
+      <div class="txt"><div><h2>${p.title}</h2><div class="legend">${legend(p.who)}</div></div></div></a>`).join('')}</div>`;
+  $('home').hidden = false;
+}
+document.querySelectorAll('[data-glitch]').forEach(drawGlitch);
 let goingBack = false;
 addEventListener('hashchange', () => {
+  if (!PID) return;
   if (goingBack){ goingBack = false; return }
   if (edDirty() && !confirm('Leave without saving?')){ goingBack = true; history.back(); return }
   S.editing = null; $('info').innerHTML = ''; $('vaultpage').innerHTML = '';
   if (location.hash !== '#important') S.vault = null;      // the important page locks when you leave it
   scrollTo(0,0); renderAll();
 });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh() });
-window.addEventListener('beforeunload', e => { if (edDirty()){ e.preventDefault(); e.returnValue = '' } });
+document.addEventListener('visibilitychange', () => { if (PID && !document.hidden) refresh() });
+window.addEventListener('beforeunload', e => { if (edDirty() || pending){ e.preventDefault(); e.returnValue = '' } });
 </script>
 </body>
 </html>
