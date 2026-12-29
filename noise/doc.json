@@ -17,6 +17,11 @@
  "log": [
   {
    "by": "purple",
+   "at": "2026-12-29T16:09:20.667Z",
+   "what": "task edited: \"Apply funding 31.01.2027\""
+  },
+  {
+   "by": "purple",
    "at": "2026-12-29T16:08:41.595Z",
    "what": "document \"ProjectDossier_December2026\" uploaded"
   },
@@ -64,7 +69,7 @@
    "items": [
     {
      "id": "my8wd8n31vu61",
-     "text": "Apply funding",
+     "text": "Apply funding 31.01.2027",
      "who": "all",
      "done": false,
      "by": "purple",
