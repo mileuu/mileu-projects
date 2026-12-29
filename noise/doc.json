@@ -17,6 +17,11 @@
  "log": [
   {
    "by": "purple",
+   "at": "2026-12-29T16:05:48.066Z",
+   "what": "list \"Applications\" edited"
+  },
+  {
+   "by": "purple",
    "at": "2026-12-29T16:05:04.383Z",
    "what": "task added: \"Apply funding #1\""
   },
@@ -34,8 +39,8 @@
  "todos": [
   {
    "id": "my8wd0tuswsm9",
-   "title": "Funding #1",
-   "until": "2027-01-31",
+   "title": "Applications",
+   "until": "",
    "items": [
     {
      "id": "my8wd8n31vu61",
