@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "boxes": {
+  "token": {
+   "salt": "RSWoBfjPhlkfNXm+XgwfPA==",
+   "iv": "9fBXz3Uf9TVEPfx9",
+   "ct": "s7lrO2cZhxRcuQ4FsssUiGHow3t3D2d9fsZBmFU+VBol3phwuLgDBr/s2hgpzuBAuzXqFIbZXu9YqVCW"
+  },
+  "purple": {
+   "salt": "7EkKwAfmHA5u9EIMDU2roA==",
+   "iv": "PeZ7hQ8pvZbwDREY",
+   "ct": "eozpkAR7ZGBK2q2kItSmpZdu+QRcoYjJkHFj9eVjmboAnAfdAjcE73YYev9IAVDymIImmiS7aJ7tD0kv"
+  }
+ },
+ "iv": "H0ZzGgJynikaZ0rN",
+ "ct": "hfRoBG+d1xqUbX3eSs/sd4B5bFsl0viGCIpatGBim3kAF1PjjuQ="
+}
