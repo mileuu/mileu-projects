@@ -17,11 +17,24 @@
  "log": [
   {
    "by": "purple",
+   "at": "2026-12-29T16:04:54.259Z",
+   "what": "list \"Funding #1\" created"
+  },
+  {
+   "by": "purple",
    "at": "2026-12-29T16:04:05.991Z",
    "what": "info +2 / −0 paragraphs"
   }
  ],
- "todos": [],
+ "todos": [
+  {
+   "id": "my8wd0tuswsm9",
+   "title": "Funding #1",
+   "until": "2027-01-31",
+   "items": [],
+   "by": "purple"
+  }
+ ],
  "events": [],
  "docs": []
 }
