@@ -17,6 +17,11 @@
  "log": [
   {
    "by": "purple",
+   "at": "2026-12-29T16:06:11.622Z",
+   "what": "task edited: \"Apply funding\""
+  },
+  {
+   "by": "purple",
    "at": "2026-12-29T16:06:05.876Z",
    "what": "task edited: \"Apply funding #1\""
   },
@@ -54,7 +59,7 @@
    "items": [
     {
      "id": "my8wd8n31vu61",
-     "text": "Apply funding #1",
+     "text": "Apply funding",
      "who": "all",
      "done": false,
      "by": "purple",
