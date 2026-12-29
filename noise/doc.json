@@ -8,13 +8,18 @@
    "at": "2026-12-29T16:04:05.991Z"
   },
   {
-   "id": "my8y9l61nmwzr",
-   "text": "1. https://www.kulturstiftung-des-bundes.de/en/themes_focuses/general_project_funding.html\n2. https://www.goethe.de/en/kul/foe/ine.html\n3. https://www.musikfonds.de/en/foerderprogramme#teamMember-id-1051946600 (concerts DE and CH)",
+   "id": "my8ycd8hch2im",
+   "text": "{red:1.} https://www.kulturstiftung-des-bundes.de/en/themes_focuses/general_project_funding.html\n{red:2.} https://www.goethe.de/en/kul/foe/ine.html\n{red:3.} https://www.musikfonds.de/en/foerderprogramme#teamMember-id-1051946600 (concerts DE and CH)",
    "by": "purple",
-   "at": "2026-12-29T16:58:12.872Z"
+   "at": "2026-12-29T17:00:22.565Z"
   }
  ],
  "log": [
+  {
+   "by": "purple",
+   "at": "2026-12-29T17:00:22.565Z",
+   "what": "info +1 / −1 paragraphs"
+  },
   {
    "by": "purple",
    "at": "2026-12-29T16:58:12.872Z",
