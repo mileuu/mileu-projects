@@ -17,6 +17,11 @@
  "log": [
   {
    "by": "purple",
+   "at": "2026-12-29T16:08:41.595Z",
+   "what": "document \"ProjectDossier_December2026\" uploaded"
+  },
+  {
+   "by": "purple",
    "at": "2026-12-29T16:06:11.622Z",
    "what": "task edited: \"Apply funding\""
   },
@@ -70,5 +75,16 @@
   }
  ],
  "events": [],
- "docs": []
+ "docs": [
+  {
+   "id": "my8whtc9p0jmt",
+   "title": "ProjectDossier_December2026",
+   "path": "noise/files/2026-12-29-my8whtc9p0jmt.pdf",
+   "name": "i swallow noise to stay quiet_dossier_v2.pdf",
+   "type": "application/pdf",
+   "size": 3483735,
+   "by": "purple",
+   "at": "2026-12-29T16:08:37.833Z"
+  }
+ ]
 }
