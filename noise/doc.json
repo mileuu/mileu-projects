@@ -1,0 +1,27 @@
+{
+ "version": 3,
+ "blocks": [
+  {
+   "id": "my8wbzvraps8e",
+   "text": "{red:**{red:FUNDINGS}**}",
+   "by": "purple",
+   "at": "2026-12-29T16:04:05.991Z"
+  },
+  {
+   "id": "my8wbzvrhscw2",
+   "text": "1. https://www.kulturstiftung-des-bundes.de/en/themes_focuses/general_project_funding.html\n2. https://www.goethe.de/en/kul/foe/ine.html",
+   "by": "purple",
+   "at": "2026-12-29T16:04:05.991Z"
+  }
+ ],
+ "log": [
+  {
+   "by": "purple",
+   "at": "2026-12-29T16:04:05.991Z",
+   "what": "info +2 / −0 paragraphs"
+  }
+ ],
+ "todos": [],
+ "events": [],
+ "docs": []
+}
