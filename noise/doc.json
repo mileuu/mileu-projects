@@ -17,6 +17,11 @@
  "log": [
   {
    "by": "red",
+   "at": "2026-12-30T11:49:13.371Z",
+   "what": "done: \"write archipel\""
+  },
+  {
+   "by": "red",
    "at": "2026-12-30T11:34:51.516Z",
    "what": "task added: \"write archipel\""
   },
@@ -122,9 +127,10 @@
      "id": "mya25ldoq0mrp",
      "text": "write archipel",
      "who": "red",
-     "done": false,
+     "done": true,
      "by": "red",
-     "at": "2026-12-30T11:34:51.516Z"
+     "at": "2026-12-30T11:34:51.516Z",
+     "doneAt": "2026-12-30T11:49:13.727Z"
     }
    ],
    "by": "purple"
